@@ -13,3 +13,4 @@ reports/
 postgres_data/
 *.sqlite3
 backend/media/
+AutoSyllabus/
