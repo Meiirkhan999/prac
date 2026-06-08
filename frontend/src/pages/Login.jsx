@@ -18,7 +18,12 @@ export default function Login() {
       await login(username, password)
       navigate('/dashboard')
     } catch (err) {
-      setError('Қате логин немесе құпия сөз')
+      const msg = String(err.message || '')
+      if (msg.includes('Failed to fetch') || msg.includes('NetworkError') || msg.includes('Load failed')) {
+        setError('Backend іске қосылмаған. Терминалда: ./start-local.sh')
+      } else {
+        setError('Қате логин немесе құпия сөз')
+      }
     } finally {
       setLoading(false)
     }
